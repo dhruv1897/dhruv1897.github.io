@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruv Bhatia</title>
+<meta name="description" content="Dhruv Bhatia: Technical Support Engineer. Git, GitHub, Linux, cloud, identity and automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: calm, exact, confident
+   IDEA a well-run support ticket: opened, reproduced, escalated with evidence, resolved, documented
+   PICTURE a live ticket card in the hero whose timeline fills step by step, ending in "KB published"
+   COLOUR white ground, ink #14110f, ultramarine #1d2bd8 hero band and accents, cool grey; night #0d0e18
+   TYPE Spectral 500/600 display + Inter text
+   LAYOUT laptop: blue band, text left 5 cols / ticket right 7 cols; phone: title, ticket, buttons stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecedf5);--mute:light-dark(#5b5f6b,#a3a7b8);--line:light-dark(#e3e5ec,#262838);--blue:#1d2bd8;--blue2:light-dark(#1d2bd8,#7f8bff);--tint:light-dark(#f2f3fd,#151733);--card:light-dark(#ffffff,#161827);--ok:light-dark(#0f7a4a,#5fd39b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue2)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:12px}
+h3{font-size:22px;font-weight:500}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--mute);font-size:17px;margin-bottom:28px}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+nav .me{font-family:Spectral,serif;font-size:20px;font-weight:600;color:#fff;text-decoration:none;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{color:#dfe3ff;text-decoration:none;font-size:15px;padding:6px 0}
+nav .links a:hover,nav .links a:focus-visible{color:#fff;text-decoration:underline}
+.hero{background:var(--blue);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,5.2vw,64px);font-weight:500}
+.hero .role{font-size:clamp(18px,1.8vw,21px);font-weight:600;margin:16px 0 12px;color:#fff}
+.hero p{color:#dfe3ff;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid #fff;color:#fff}
+.btn.solid{background:#fff;color:#1d2bd8}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn.solid:hover{background:#e9ebff}
+.btn:focus-visible,.copy:focus-visible{outline:3px solid #ffd84a;outline-offset:3px}
+.facts{display:flex;flex-wrap:wrap;gap:20px 36px;margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.28)}
+.facts b{display:block;font-family:Spectral,serif;font-size:34px;font-weight:600;line-height:1;color:#fff}
+.facts span{font-size:14px;color:#dfe3ff}
+/* ticket */
+.ticket{background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -18px rgba(0,0,30,.55);overflow:hidden}
+.t-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.t-id{font-size:13px;color:var(--mute)}
+.t-title{font-weight:600;font-size:18px;margin-top:2px}
+.chip{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--tint);color:var(--blue2);white-space:nowrap;transition:background .4s,color .4s}
+.chip.done{background:light-dark(#e3f5ec,#123526);color:var(--ok)}
+.t-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 22px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+.t-meta b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.steps{list-style:none;margin:0;padding:18px 22px 8px}
+.steps li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding-bottom:14px}
+.steps li::before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;transition:background .35s,border-color .35s}
+.dot svg{width:14px;height:14px;opacity:0;transition:opacity .35s}
+.steps li.on .dot{background:var(--blue);border-color:var(--blue)}
+.steps li.on .dot svg{opacity:1}
+.steps li.on:last-child .dot{background:var(--ok);border-color:var(--ok)}
+.s-t{font-weight:600;font-size:15px}
+.s-d{font-size:14px;color:var(--mute)}
+.t-foot{padding:10px 22px 16px;font-size:13px;color:var(--mute)}
+/* sections */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
+.how div{border-top:3px solid var(--blue2);padding-top:14px}
+.how h3{margin-bottom:6px}
+.how p{color:var(--mute);font-size:15px}
+.alt{background:var(--tint)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
+.case .big{font-family:Spectral,serif;font-size:44px;font-weight:600;color:var(--blue2);line-height:1;margin-bottom:6px}
+.case .bl{font-size:14px;color:var(--mute);margin-bottom:16px}
+.case h3{margin-bottom:12px}
+.case dl{margin:0;font-size:15px}
+.case dt{font-weight:600;margin-top:10px}
+.case dd{margin:2px 0 0;color:var(--mute)}
+.case .stack-t{margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:3px 9px;border-radius:6px;background:var(--tint);color:var(--ink);white-space:nowrap}
+.alt .tag{background:var(--bg)}
+.xp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);margin-top:12px}
+.jobs{list-style:none;margin:0;padding:0}
+.jobs li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.jobs .when{font-size:14px;color:var(--mute);white-space:nowrap}
+.jobs .what b{display:block;font-size:17px}
+.jobs .org{font-size:14px;color:var(--mute);margin-bottom:6px}
+.jobs p{font-size:15px;margin:0}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;margin-top:28px}
+.skills h3{font-size:19px;margin-bottom:10px}
+.skills .row{display:flex;flex-wrap:wrap;gap:6px}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:28px}
+.cert{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--card)}
+.cert b{display:block;font-size:16px}
+.cert span{font-size:14px;color:var(--mute)}
+.edu{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.contact{background:var(--blue);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:center}
+.contact h2{color:#fff}
+.contact p{color:#dfe3ff;font-size:17px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:rgba(255,255,255,.1);border-radius:12px;padding:20px}
+.mail .addr{font-size:18px;font-weight:600;overflow-wrap:anywhere;flex:1 1 220px}
+.copy{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:#fff;color:#1d2bd8;font:600 15px Inter,sans-serif;cursor:pointer}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:960px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}.cases{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.xp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links{display:none}.how,.skills,.edu{grid-template-columns:minmax(0,1fr)}.jobs li{grid-template-columns:minmax(0,1fr);gap:4px}.t-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .order-pic{order:2}.hero .order-txt{order:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Dhruv Bhatia</a>
+    <div class="links">
+      <a href="#approach">Approach</a>
+      <a href="#work">Case studies</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="order-txt">
+      <h1>Dhruv Bhatia</h1>
+      <div class="role">Technical Support Engineer · Git, GitHub, Linux &amp; Cloud</div>
+      <p>I solve hard technical problems for the people who depend on them, then fix the root cause so they don’t come back. Four-plus years supporting 200–300-user environments across SaaS, cloud and public-sector teams.</p>
+      <div class="btns">
+        <a class="btn solid" href="#contact">Get in touch</a>
+        <a class="btn" href="https://www.linkedin.com/in/dhruv-bhatia8" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#work">See my work</a>
+      </div>
+      <div class="facts">
+        <div><b>40+</b><span>tickets resolved weekly</span></div>
+        <div><b>~30%</b><span>faster provisioning, automated</span></div>
+        <div><b>0</b><span>re-opened access tickets</span></div>
+      </div>
+    </div>
+
+    <div class="order-pic">
+      <article class="ticket" aria-label="Example of how I work a ticket">
+        <div class="t-head">
+          <div>
+            <div class="t-id">INC-2417 · Priority 2</div>
+            <div class="t-title">Field staff losing VPN every few hours</div>
+          </div>
+          <span class="chip" id="chip">In progress</span>
+        </div>
+        <div class="t-meta">
+          <div>Affected<b>Remote field staff</b></div>
+          <div>Channel<b>Phone + screen share</b></div>
+          <div>Owner<b>Dhruv B.</b></div>
+        </div>
+        <ol class="steps" id="steps"></ol>
+        <div class="t-foot">Example ticket showing my process; details are generalized.</div>
+      </article>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="approach">
+  <div class="wrap">
+    <h2>How I work a problem</h2>
+    <p class="lede">Every ticket gets the same discipline, whether it’s a single password reset or an outage.</p>
+    <div class="how">
+      <div><h3>Reproduce it</h3><p>Get the exact steps, environment and logs before guessing. A problem I can reproduce is a problem I can fix.</p></div>
+      <div><h3>Communicate plainly</h3><p>Customers hear what’s happening and what’s next in plain language, with updates before they have to ask.</p></div>
+      <div><h3>Escalate with evidence</h3><p>When engineering needs it, they get reproduction steps, logs, impact and environment in one clean report.</p></div>
+      <div><h3>Kill the repeat</h3><p>Repeat tickets get a 5 Whys root cause, a fix, and a knowledge base article so the next person self-serves.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="work">
+  <div class="wrap">
+    <h2>Case studies</h2>
+    <p class="lede">Three examples from my work, with the problem, what I did and what changed.</p>
+    <div class="cases">
+      <article class="case">
+        <div class="big">~30%</div>
+        <div class="bl">less time per new hire, errors near zero</div>
+        <h3>Automating user provisioning</h3>
+        <dl>
+          <dt>Problem</dt><dd>New-hire setup was manual, slow and error-prone across directory, email and licensing.</dd>
+          <dt>What I did</dt><dd>Wrote a PowerShell workflow that created accounts, groups and licenses in one run, kept under version control in Git.</dd>
+          <dt>Result</dt><dd>Provisioning time cut about 30%, with provisioning errors reduced to near zero.</dd>
+        </dl>
+        <div class="stack-t"><span class="tag">PowerShell</span><span class="tag">Git</span><span class="tag">Entra ID</span><span class="tag">Microsoft 365</span></div>
+      </article>
+      <article class="case">
+        <div class="big">5 Whys</div>
+        <div class="bl">from repeat tickets to permanent fixes</div>
+        <h3>Ending repeat incidents</h3>
+        <dl>
+          <dt>Problem</dt><dd>The same DNS, VPN-drop and directory-sync issues kept coming back to the queue.</dd>
+          <dt>What I did</dt><dd>Analyzed ServiceNow ticket trends, ran root cause analysis on each cluster and wrote verified knowledge base articles and SOPs.</dd>
+          <dt>Result</dt><dd>Higher first-contact resolution, and users could solve common issues themselves.</dd>
+        </dl>
+        <div class="stack-t"><span class="tag">ServiceNow</span><span class="tag">Root cause analysis</span><span class="tag">Technical writing</span></div>
+      </article>
+      <article class="case">
+        <div class="big">Linux</div>
+        <div class="bl">services, containers and certificates</div>
+        <h3>Command-line troubleshooting</h3>
+        <dl>
+          <dt>Problem</dt><dd>Failed services, broken containers and certificate errors blocking teams that depended on them.</dd>
+          <dt>What I did</dt><dd>Diagnosed from logs and systemd status, fixed permissions, repaired Docker containers and resolved OpenSSL certificate issues.</dd>
+          <dt>Result</dt><dd>Services restored, with fixes documented for the next time.</dd>
+        </dl>
+        <div class="stack-t"><span class="tag">Linux</span><span class="tag">systemd</span><span class="tag">Docker</span><span class="tag">OpenSSL</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap xp">
+    <div>
+      <h2>Experience</h2>
+      <p class="lede">From remote help desk to owning the queue for public-sector and SaaS teams, with weekend, holiday and outage coverage.</p>
+    </div>
+    <ul class="jobs" id="jobs"></ul>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lede">The tools I use every week, grouped by the problems they solve.</p>
+    <div class="skills" id="skillgrid"></div>
+  </div>
+</section>
+
+<section class="band" id="certs">
+  <div class="wrap">
+    <h2>Certifications &amp; education</h2>
+    <div class="certs" id="certlist"></div>
+    <div class="edu">
+      <div class="cert"><b>Master of Computer and Information Science</b><span>Westcliff University, Irvine, CA · 2023–2025</span></div>
+      <div class="cert"><b>Bachelor of Engineering, Information Technology</b><span>Gujarat Technological University, India · 2016–2020</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let’s talk</h2>
+      <p>I’m looking for Technical Support Engineer roles at product and developer-tools companies. Based in Cerritos, California, open to remote and relocation.</p>
+      <div class="btns"><a class="btn" href="https://www.linkedin.com/in/dhruv-bhatia8" rel="noopener">Connect on LinkedIn</a></div>
+    </div>
+    <div class="mail">
+      <span class="addr" id="addr">Dhruvbhatia.04@hotmail.com</span>
+      <button class="copy" id="copy" type="button">Copy email</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Dhruvkumar Bhatia</span><span>Cerritos, CA · Open to remote</span></div>
+</footer>
+
+<script>
+{
+  const steps = [
+    ['Opened', 'Reported by phone; several remote users affected'],
+    ['Reproduced', 'Matched drop times against client and VPN logs'],
+    ['Escalated with evidence', 'Sent network engineering logs, timing and impact'],
+    ['Resolved', 'Config fix rolled out; users confirmed stable'],
+    ['KB published', 'Article and SOP written so it never repeats']
+  ];
+  const check = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ol = document.getElementById('steps');
+  ol.innerHTML = steps.map(s => `<li><span class="dot">${check}</span><div><div class="s-t">${s[0]}</div><div class="s-d">${s[1]}</div></div></li>`).join('');
+  const lis = [...ol.children];
+  const chip = document.getElementById('chip');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finish = () => { chip.textContent = 'Resolved'; chip.classList.add('done'); };
+  if (reduce) { lis.forEach(l => l.classList.add('on')); finish(); }
+  else {
+    lis.forEach((l, i) => setTimeout(() => { l.classList.add('on'); if (i === lis.length - 1) finish(); }, 400 + i * 550));
+  }
+
+  const jobs = [
+    ['Aug 2025 – now', 'IT Support Specialist (Contract)', 'Exclusive Network Enterprises · LA County Public Works', '40+ tickets a week across Windows, SaaS, identity and network; outage and after-hours coverage; bug escalation to engineering and vendors; scripts and docs kept in GitHub.'],
+    ['Feb 2024 – Aug 2025', 'IT Support Analyst / Desktop Support', 'Sync Sphere · Long Beach, CA', 'Primary contact for 200–300 users. Linux, Docker and OpenSSL troubleshooting, AWS and Azure support, PowerShell provisioning automation.'],
+    ['Jan – Mar 2024', 'IT Support & Systems Administration Intern', 'Reinvent IT Solutions · Cypress, CA', 'Windows Server VM and host monitoring; hybrid Active Directory and Azure AD administration.'],
+    ['Mar – Nov 2023', 'IT & Infrastructure Support Analyst', 'Rang Technologies · Remote', 'Remote incident resolution; least-privilege access across Okta, Google Workspace and AD.'],
+    ['Jun 2021 – Jan 2023', 'IT Support Technician', 'AP Accounting Services · Remote', 'Supported 200+ users and devices; traced recurring network issues to root cause.']
+  ];
+  document.getElementById('jobs').innerHTML = jobs.map(j => `<li><div class="when">${j[0]}</div><div class="what"><b>${j[1]}</b><div class="org">${j[2]}</div><p>${j[3]}</p></div></li>`).join('');
+
+  const skills = [
+    ['Support & troubleshooting', ['Ticket ownership', 'Phone, chat, screen share', 'Outage response', 'Bug reproduction', 'SLA management', 'ServiceNow', 'Jira', 'Zendesk']],
+    ['Git & developer tools', ['Git', 'GitHub', 'Pull requests', 'GitHub Actions', 'CI/CD', 'VS Code', 'PowerShell']],
+    ['Linux & systems', ['Linux CLI', 'systemd', 'Docker', 'OpenSSL / TLS', 'Windows Server', 'Active Directory']],
+    ['Cloud & virtualization', ['Azure', 'AWS', 'IAM', 'Hyper-V', 'VMware', 'Veeam']],
+    ['Identity & SaaS', ['Okta SSO', 'Entra ID', 'Microsoft 365', 'Google Workspace', 'MFA', 'RBAC']],
+    ['Networking & writing', ['DNS', 'DHCP', 'TCP/IP', 'VPN', 'Knowledge base articles', 'SOPs', '5 Whys']]
+  ];
+  document.getElementById('skillgrid').innerHTML = skills.map(s => `<div><h3>${s[0]}</h3><div class="row">${s[1].map(t => `<span class="tag">${t}</span>`).join('')}</div></div>`).join('');
+
+  const certs = [
+    ['Azure Administrator Associate', 'Microsoft Certified'],
+    ['ITIL Foundation', 'AXELOS'],
+    ['Network+', 'CompTIA'],
+    ['A+', 'CompTIA'],
+    ['Support Center Analyst', 'HDI']
+  ];
+  document.getElementById('certlist').innerHTML = certs.map(c => `<div class="cert"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('addr').textContent); btn.textContent = 'Copied'; }
+    catch (e) { btn.textContent = 'Select and copy above'; }
+    setTimeout(() => { btn.textContent = 'Copy email'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
